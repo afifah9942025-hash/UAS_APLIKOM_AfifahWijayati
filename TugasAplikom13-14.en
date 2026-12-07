@@ -1,0 +1,68 @@
+﻿\\ ====================================================================
+\\ TUGAS APLIKOM PEKAN 13-14: STATISTIKA DENGAN EULER MATH TOOLBOX
+\\ Nama  : Afifah Wijayati Kusuma
+\\ NIM   : 25030630027
+\\ Matkul: Aplikasi Komputer
+\\ ====================================================================
+>reset;
+>M = [1000, 1004, 998, 997, 1002, 1001, 998, 1004, 998, 997];
+>mean(M), dev(M)
+999.9
+2.72641400622
+>aspect(1.75); boxplot(M):
+ %image% TugasAplikom13-14-001.png
+>M_data = [0, 1000, 1000;
+Variable data not found!
+Error in:
+M_data = [0, 1000, 1000; ...
+       ^
+>writetable(M_data, wc=8, dc=2, labc=["Waktu", "Data 1", "Data 2"]);
+Variable data not found!
+Error in:
+writetable(M_data, wc=8, dc=2, labc=["Waktu", "Data 1", "Data  ...
+                 ^
+>X = [41, 53, 54, 47, 57, 51, 42, 45, 54, 52, 51, 51, 71, 57, 50, 43, 51, 60, 62, 57];
+>Y = [52, 59, 33, 44, 52, 52, 59, 46, 57, 55, 46, 65, 60, 63, 57, 49, 52, 57, 65, 39];
+>P = polyfit(X, Y, 1);
+>P
+[37.0248,  0.306487]
+>plot2d(X, Y, >points, style="o", xl="Nilai Matematika", yl="Nilai Menulis");
+>plot2d("evalpoly(x, P)", min(X), max(X), >add, color=red, thickness=2):
+ %image% TugasAplikom13-14-002.png
+>P_acak = normal(1, 1000);
+Variable acak not found!
+Error in:
+P_acak = normal(1, 1000); ...
+       ^
+>plot2d(P_acak, distribution=20, style="\\/"):
+Variable acak not found!
+Error in:
+plot2d(P_acak, distribution=20, style="\\/"): ...
+             ^
+>plot2d("dnorm(x, 0, 1)", >add, color=red, thickness=2):
+Function dnorm not found.
+Try list ... to find functions!
+Error in expression: dnorm(x, 0, 1)
+ %ploteval:
+    y0=f$(x[1],args());
+adaptiveevalone:
+    s=%ploteval(g$,t;args());
+Try "trace errors" to inspect local variables after errors.
+plot2d:
+    dw/n,dw/n^2,dw/n,auto;args());
+>Observed = [90, 103, 114, 101, 103, 89];
+>Expected = dup(100, 6)'
+[100,  100,  100,  100,  100,  100]
+>p_value = chitest(Observed, Expected)
+Variable p not found!
+Error in:
+p_value = chitest(Observed, Expected) ...
+        ^
+>p_value
+Variable p not found!
+Error in:
+p_value ...
+       ^
+>
+>
+>

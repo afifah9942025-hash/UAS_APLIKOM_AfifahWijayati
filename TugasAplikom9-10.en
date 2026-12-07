@@ -1,0 +1,689 @@
+﻿\\ ====================================================================
+\\ TUGAS APLIKOM PEKAN 9-10: KALKULUS
+\\ Nama : Afifah Wijayati Kusuma
+\\ NIM  : 25030630027
+\\ ====================================================================
+>reset;
+>function f(x):= 2*x^2+exp(sin(x))
+>f(0), f(1), f(pi)
+1
+4.31977682472
+20.7392088022
+>function g(x):= sqrt(x^2-3*x)/(x+1)
+>g(3), g(0)
+0
+0
+>function map f(x)
+$endfunction
+>  if x>0 then return x^3; else return x^2; endif;
+Variable x not found!
+Error in ==
+Error in:
+  if x>0 then return x^3; else return x^2; endif; ...
+         ^
+>endfunction
+Variable endfunction not found!
+Error in:
+endfunction ...
+           ^
+>f(1), f(-2), f(-5:5)
+>aspect(1.5); plot2d("f(x)",-5,5,title="Fungsi Piecewise"):
+A function returned no value. Cannot assign this to a variable.
+ %ploteval:
+    y0=f$(x[1],args());
+adaptiveevalone:
+    s=%ploteval(g$,t;args());
+Try "trace errors" to inspect local variables after errors.
+plot2d:
+    dw/n,dw/n^2,dw/n,auto;args());
+>function h(x)&= sin(3*x^5+7)^2
+
+                               2    5
+                            sin (3 x  + 7)
+
+>&h(2)
+
+                                 2
+                              sin (103)
+
+>plot2d(h,0,2,color=blue,title="sin^2(3x^5+7)"):
+ %image% TugasAplikom9-10-001.png
+>function f(x)&= 2*E^x
+
+                                    x
+                                 2 E
+
+>function f(x)&= log(x^2+1)
+
+                                  2
+                             log(x  + 1)
+
+>plot2d("x^2",-2,2,color=blue):
+ %image% TugasAplikom9-10-002.png
+>function f(x)&= 2*E^x; function g(x)&= 3*x+1
+
+                               3 x + 1
+
+>function h(x)&= f(g(x))
+
+                                 3 x + 1
+                              2 E
+
+>&h(x)
+
+                                 3 x + 1
+                              2 E
+
+>plot2d([f,g,h],-1,1,color=[red,blue,green]):
+ %image% TugasAplikom9-10-003.png
+>function f1(x)&= x^2+1; function g1(x)&= sqrt(x-3)
+
+                             sqrt(x - 3)
+
+>function fog(x)&= f1(g1(x))
+
+                                x - 2
+
+>function gof(x)&= g1(f1(x))
+
+                                   2
+                             sqrt(x  - 2)
+
+>&fog(x),$gof(x)
+
+                                x - 2
+
+Space between commands expected!
+Found: $gof(x) (character 36)
+You can disable this in the Options menu.
+Error in:
+&fog(x),$gof(x) ...
+        ^
+>plot2d([fog,gof],3,5,color=[red,blue],title="(f o g) dan (g o f)"):
+ %image% TugasAplikom9-10-004.png
+>&showev('limit((x^3-13*x^2+51*x-63)/(x^3-4*x^2-3*x+18),x,3))
+
+                         3       2
+                        x  - 13 x  + 51 x - 63     4
+                 limit  ---------------------- = - -
+                 x -> 3   3      2                 5
+                         x  - 4 x  - 3 x + 18
+
+>aspect(1.5); plot2d("(x^3-13*x^2+51*x-63)/(x^3-4*x^2-3*x+18)",0,4);
+>plot2d(3,-4/5,>points,style="ow",>add,title="Limit di x=3"):
+ %image% TugasAplikom9-10-005.png
+>&showev('limit(2*x*sin(x)/(1-cos(x)),x,0))
+
+                                 x sin(x)
+                      2 (limit  ----------) = 4
+                         x -> 0 1 - cos(x)
+
+>plot2d("2*x*sin(x)/(1-cos(x))",-pi,pi);
+>&showev('limit(sin(x)/x,x,0))
+
+                                 sin(x)
+                          limit  ------ = 1
+                          x -> 0   x
+
+>plot2d("sin(x)/x",-pi,pi);
+>&showev('limit((1+1/x)^x,x,inf))
+
+                                  1     x
+                        limit    (- + 1)  = E
+                        x -> inf  x
+
+>plot2d("(1+1/x)^x",1,100,title="(1+1/x)^x -> e"):
+ %image% TugasAplikom9-10-006.png
+>&showev('limit(sqrt(x^2+x)-x,x,inf))
+
+                                   2             1
+                   limit    (sqrt(x  + x) - x) = -
+                   x -> inf                      2
+
+>plot2d("sqrt(x^2+x)-x",0,50):
+ %image% TugasAplikom9-10-007.png
+>&showev('limit(abs(x-1)/(x-1),x,1,minus))
+
+                              mabs(x - 1)
+                      limit   ----------- = - 1
+                      x -> 1-    x - 1
+
+>&showev('limit(abs(x-1)/(x-1),x,1,plus))
+
+                               mabs(x - 1)
+                       limit   ----------- = 1
+                       x -> 1+    x - 1
+
+>plot2d("abs(x-1)/(x-1)",-1,3,title="Limit kiri != limit kanan"):
+ %image% TugasAplikom9-10-008.png
+>&showev('limit(sin(1/x),x,0))
+
+                                    1
+                         limit  sin(-) = ind
+                         x -> 0     x
+
+>plot2d("sin(1/x)",-0.1,0.1,title="sin(1/x) berosilasi"):
+ %image% TugasAplikom9-10-009.png
+>&showev('limit(tan(x)/x,x,0))
+
+                                 tan(x)
+                          limit  ------ = 1
+                          x -> 0   x
+
+>&showev('limit((1-cos(x))/x^2,x,0))
+
+                               1 - cos(x)   1
+                        limit  ---------- = -
+                        x -> 0      2       2
+                                   x
+
+>&showev('limit((3*x^2+5*x)/(2*x^2-x+1),x,inf))
+
+                                   2
+                                3 x  + 5 x    3
+                      limit    ------------ = -
+                      x -> inf    2           2
+                               2 x  - x + 1
+
+>plot2d("(3*x^2+5*x)/(2*x^2-x+1)",0,10,title="Asimtot horizontal y=3/2"):
+ %image% TugasAplikom9-10-010.png
+>&showev('limit(((x+h)^n-x^n)/h,h,0))
+
+                                 n    n
+                          (x + h)  - x       n - 1
+                   limit  ------------- = n x
+                   h -> 0       h
+
+>&showev('limit((sin(x+h)-sin(x))/h,h,0))
+
+                        sin(x + h) - sin(x)
+                 limit  ------------------- = cos(x)
+                 h -> 0          h
+
+>&showev('limit((log(x+h)-log(x))/h,h,0))
+
+                           log(x + h) - log(x)   1
+                    limit  ------------------- = -
+                    h -> 0          h            x
+
+>&showev('limit((1/(x+h)-1/x)/h,h,0))
+
+                                1     1
+                              ----- - -
+                              x + h   x     1
+                       limit  --------- = - --
+                       h -> 0     h          2
+                                            x
+
+>&showev('limit((E^h-1)/h,h,0))
+
+                                  h
+                                 E  - 1
+                          limit  ------ = 1
+                          h -> 0   h
+
+>function f(x)&= sin(3*x^5+7)^2
+
+                               2    5
+                            sin (3 x  + 7)
+
+>&showev('diff(f(x),x))
+
+        d      2    5             4        5             5
+        -- (sin (3 x  + 7)) = 30 x  cos(3 x  + 7) sin(3 x  + 7)
+        dx
+
+>plot2d(f,0,3.1,color=blue,title="f(x)"):
+ %image% TugasAplikom9-10-011.png
+>function g(x)&= x^4+3*x^3-2*x+5
+
+                          4      3
+                         x  + 3 x  - 2 x + 5
+
+>&diff(g(x),x)
+
+                              3      2
+                           4 x  + 9 x  - 2
+
+>&diff(g(x),x,2)
+
+                                 2
+                             12 x  + 18 x
+
+>&diff(g(x),x,3)
+
+                              24 x + 18
+
+>function f(x)&= 5*cos(2*x)-2*x*sin(2*x)
+
+                      5 cos(2 x) - 2 x sin(2 x)
+
+>function df(x)&= diff(f(x),x)
+
+                     - 12 sin(2 x) - 4 x cos(2 x)
+
+>xp=solve("df(x)",1,2,0)
+1.35822987384
+>df(xp), f(xp)
+0
+-5.67530133759
+>plot2d([f(x),df(x)],0,2*pi,color=[blue,red],title="f dan f'"):
+Variable or function x not found.
+Error in:
+plot2d([f(x),df(x)],0,2*pi,color=[blue,red],title="f dan f'"): ...
+           ^
+>function f(x)&= x^3
+
+                                   3
+                                  x
+
+>:: diff(f(x),x); subst(x=2,diff(f(x),x)); slope=12
+
+                              slope = 12
+
+>y0:= f(2)
+8
+>function tangent(x):= 12*(x-2)+8
+>plot2d("x^3",-1,3,color=blue);
+>plot2d("tangent(x)",-1,3,color=red,style="--",>add,title="Garis singgung y=x^3 di x=2"):
+ %image% TugasAplikom9-10-012.png
+>function y(x)&= x^2*sin(x)*E^x
+
+                              2  x
+                             x  E  sin(x)
+
+>&diff(y(x),x)
+
+              2  x               x           2  x
+             x  E  sin(x) + 2 x E  sin(x) + x  E  cos(x)
+
+>&implicitdiff(x^2+y^2=25,y,x)
+
+                                 2    2
+                   implicitdiff(y  + x  = 25, y, x)
+
+>&showev('integrate(x^n,x))
+Answering "Is n equal to -1?" with "no"
+
+                           /          n + 1
+                           [  n      x
+                           I x  dx = ------
+                           ]         n + 1
+                           /
+
+>&showev('integrate(1/(1+x),x))
+
+                       /
+                       [   1
+                       I ----- dx = log(x + 1)
+                       ] x + 1
+                       /
+
+>&showev('integrate(1/(1+x^2),x))
+
+                        /
+                        [   1
+                        I ------ dx = atan(x)
+                        ]  2
+                        / x  + 1
+
+>&showev('integrate(1/sqrt(1-x^2),x))
+
+                     /
+                     [      1
+                     I ------------ dx = asin(x)
+                     ]           2
+                     / sqrt(1 - x )
+
+>&showev('integrate(E^x,x))
+
+                             /
+                             [  x       x
+                             I E  dx = E
+                             ]
+                             /
+
+>&showev('integrate(sin(x),x))
+
+                        /
+                        [
+                        I sin(x) dx = - cos(x)
+                        ]
+                        /
+
+>&showev('integrate(x*E^x,x))
+
+                        /
+                        [    x               x
+                        I x E  dx = (x - 1) E
+                        ]
+                        /
+
+>&showev('integrate(x^2*sqrt(2*x+1),x))
+
+        /                                7/2            5/2
+        [  2                    (2 x + 1)      (2 x + 1)
+        I x  sqrt(2 x + 1) dx = ------------ - ------------
+        ]                            28             10
+        /
+                                                                   3/2
+                                                          (2 x + 1)
+                                                        + ------------
+                                                               12
+
+>function f(x)&= E^(-x^2)
+
+                                    2
+                                 - x
+                                E
+
+>&showev('integrate(f(x),x))
+
+                     /     2
+                     [  - x       sqrt(pi) erf(x)
+                     I E     dx = ---------------
+                     ]                   2
+                     /
+
+>&showev('integrate(sin(x),x,0,pi))
+
+                           pi
+                          /
+                          [
+                          I   sin(x) dx = 2
+                          ]
+                          /
+                           0
+
+>&showev('integrate(x^2*sqrt(2*x+1),x,0,2))
+
+                 2
+                /                           5/2
+                [   2                    2 5       2
+                I  x  sqrt(2 x + 1) dx = ------ - ---
+                ]                          21     105
+                /
+                 0
+
+>&showev('integrate(x*exp(-x),x,0,1))
+
+                       1
+                      /
+                      [     - x             - 1
+                      I  x E    dx = 1 - 2 E
+                      ]
+                      /
+                       0
+
+>function f(x)&= E^(-x^2)
+
+                                    2
+                                 - x
+                                E
+
+>integrate(f,0,pi)
+0.886219059173
+>romberg(f,0,pi)
+0.886219059173
+>plot2d("x^3-x",-0.1,1.1); plot2d("-x^2",>add);
+>b=solve("x^3-x+x^2",0.5); x=linspace(0,b,200); xi=flipx(x);
+>plot2d(x|xi,x^3-x|-xi^2,>filled,style="\\|",fillcolor=1,>add):
+ %image% TugasAplikom9-10-013.png
+>a=solve("x^3-x+x^2",0), b=solve("x^3-x+x^2",1)
+0
+0.61803398875
+>integrate("(-x^2)-(x^3-x)",a,b)
+0.0758191713542
+>&showev('integrate(-x^2-x^3+x,x,0,(sqrt(5)-1)/2))
+
+              sqrt(5) - 1
+              -----------
+                   2
+             /                                       3/2
+             [                3    2           13 - 5
+             I            (- x  - x  + x) dx = ---------
+             ]                                    24
+             /
+              0
+
+>&showev('integrate(pi*x,x,0,4))
+
+                              4
+                             /
+                             [
+                          pi I  x dx = 8 pi
+                             ]
+                             /
+                              0
+
+>&float(%)
+
+                              4.0
+                             /
+                             [
+           3.141592653589793 I    x dx = 25.13274122871834
+                             ]
+                             /
+                              0.0
+
+>t=linspace(0,2pi,50); x=0:0.1:4;
+>X=x'; Y=sqrt(X)*cos(t); Z=sqrt(X)*sin(t);
+>plot3d(X,Y,Z,>hue,color=blue,>contour,title="Benda Putar y=sqrt(x)"):
+ %image% TugasAplikom9-10-014.png
+>&showev('integrate(sqrt(1+diff(x^2,x)^2),x,-1,1))
+
+             1
+            /
+            [            2           asinh(2) + 2 sqrt(5)
+            I    sqrt(4 x  + 1) dx = --------------------
+            ]                                 2
+            /
+             - 1
+
+>&float(%)
+
+            1.0
+           /
+           [                2
+           I      sqrt(4.0 x  + 1.0) dx = 2.957885715089195
+           ]
+           /
+            - 1.0
+
+>r=1; x&= r*(t-sin(t)); y&= r*(1-cos(t));
+>ds&= trigsimp(sqrt(diff(x,t)^2+diff(y,t)^2))
+
+                               2      2
+                       sqrt(2 r  - 2 r  cos(t))
+
+>&showev('integrate(ds,t,0,2*pi))
+
+                2 pi
+               /
+               [             2      2
+               I     sqrt(2 r  - 2 r  cos(t)) dt = 8 r
+               ]
+               /
+                0
+
+>aspect(1); plot2d("x-sin(x)","1-cos(x)",0,4*pi,square=1,title="Sikloid"):
+ %image% TugasAplikom9-10-015.png
+>&showev('integrate(x*sqrt(x+1),x,0,1))
+Maxima said:
+defint: variable of integration must be a simple or subscripted variable.
+defint: found r*(t-sin(t))
+#0: showev(f='integrate(r*sqrt(r*(t-sin(t))+1)*(t-sin(t)),r*(t-sin(t)),0,1))
+ -- an error. To debug this try: debugmode(true);
+
+Error in:
+&showev('integrate(x*sqrt(x+1),x,0,1)) ...
+                                      ^
+>&showev('integrate(sin(x)*cos(x),x,0,pi/2))
+Maxima said:
+defint: variable of integration must be a simple or subscripted variable.
+defint: found r*(t-sin(t))
+#0: showev(f='integrate(cos(r*(t-sin(t)))*sin(r*(t-sin(t))),r*(t-sin(t)),0,pi/2))
+ -- an error. To debug this try: debugmode(true);
+
+Error in:
+&showev('integrate(sin(x)*cos(x),x,0,pi/2)) ...
+                                           ^
+>a:=solve("x^2-x",0); b:=solve("x^2-x",1);
+>integrate("x-x^2",a,b)
+0.166666666667
+>1:10
+[1,  2,  3,  4,  5,  6,  7,  8,  9,  10]
+>1:2:30
+[1,  3,  5,  7,  9,  11,  13,  15,  17,  19,  21,  23,  25,  27,  29]
+>iterate("cos(x)",1)
+0.739085133216
+>iterate("cos(x)",1,5)
+[1,  0.540302,  0.857553,  0.65429,  0.79348,  0.701369]
+>sequence("x[n-1]+x[n-2]",[1,1],15)
+[1,  1,  2,  3,  5,  8,  13,  21,  34,  55,  89,  144,  233,  377,  610]
+>plot2d(sequence("x[n-1]+x[n-2]",[1,1],250)^(1/(1:250)),title="Fibonacci^(1/n) -> phi"):
+ %image% TugasAplikom9-10-016.png
+>&sum(1/x^2, x, 1, inf)=ev(sum(1/x^2, x, 1, inf),simpsum=true)
+
+                            inf
+                            ====         2
+                            \     1    pi
+                             >    -- = ---
+                            /      2    6
+                            ====  x
+                            x = 1
+
+>&'sum(a*x^k, k, 0, inf)=ev(sum(a*x^k, k, 0, inf),simpsum=true)
+Answering "Is abs(r*sin(t)-r*t)-1 positive, negative or zero?" with "positive"
+Maxima said:
+sum: sum is divergent.
+ -- an error. To debug this try: debugmode(true);
+
+Error in:
+... k, 0, inf)=ev(sum(a*x^k, k, 0, inf),simpsum=true) ...
+                                                     ^
+>&'sum(x^k/k!,k,0,inf)=ev(sum(x^k/k!,k,0,inf),simpsum=true)
+
+           inf                      inf
+           ====   k             k   ====   k             k
+           \     r  (t - sin(t))    \     r  (t - sin(t))
+            >    ---------------- =  >    ----------------
+           /            k!          /            k!
+           ====                     ====
+           k = 0                    k = 0
+
+>&'e^x=taylor(exp(x),x,0,10)
+Maxima said:
+taylor: r*(t-sin(t)) cannot be a variable.
+ -- an error. To debug this try: debugmode(true);
+
+Error in:
+&'e^x=taylor(exp(x),x,0,10) ...
+                           ^
+>plot2d("exp(x)",0,3,color=black,thickness=2):
+ %image% TugasAplikom9-10-017.png
+>plot2d(["exp(x)","1+x","1+x+x^2/2","1+x+x^2/2+x^3/6"],-2,2,color=[black,red,blue,green],style=["-","--","--","--"],title="Deret Taylor"):
+ %image% TugasAplikom9-10-018.png
+>&sum(1/n,n,1,inf)
+
+                               inf
+                               ====
+                               \     1
+                                >    -
+                               /     n
+                               ====
+                               n = 1
+
+>&sum(1/(n*(n+1)),n,1,inf)=ev(sum(1/(n*(n+1)),n,1,inf),simpsum=true)
+
+                    inf               inf
+                    ====              ====
+                    \         1       \       1
+                     >    --------- =  >    ------
+                    /     n (n + 1)   /      2
+                    ====              ====  n  + n
+                    n = 1             n = 1
+
+>sum(1/((1:10000)*(2:10001)))
+0.999900009999
+>function f(x,y)&= x^2+y^2
+
+                  2             2    2             2
+                 r  (t - sin(t))  + r  (1 - cos(t))
+
+>plot3d("x^2+y^2",r=2,title="Paraboloid z=x^2+y^2"):
+ %image% TugasAplikom9-10-019.png
+>function f(x,y) &= x^3*y^2+x*y*E^y
+
+         2  r (1 - cos(t))
+        r  E               (1 - cos(t)) (t - sin(t))
+                                         5             2             3
+                                      + r  (1 - cos(t))  (t - sin(t))
+
+>$diff(f(x,y),x)
+Maxima said:
+diff: second argument must be a variable; found r*(t-sin(t))
+ -- an error. To debug this try: debugmode(true);
+
+Error in:
+ $diff(f(x,y),x) ...
+               ^
+>$diff(f(x,y),y)
+Maxima said:
+diff: second argument must be a variable; found r*(1-cos(t))
+ -- an error. To debug this try: debugmode(true);
+
+Error in:
+ $diff(f(x,y),y) ...
+               ^
+>$diff(f(x,y),x,2)
+Maxima said:
+diff: second argument must be a variable; found r*(t-sin(t))
+ -- an error. To debug this try: debugmode(true);
+
+Error in:
+ $diff(f(x,y),x,2) ...
+                 ^
+>$diff(diff(f(x,y),x),y)
+Maxima said:
+diff: second argument must be a variable; found r*(t-sin(t))
+ -- an error. To debug this try: debugmode(true);
+
+Error in:
+ $diff(diff(f(x,y),x),y) ...
+                       ^
+>plot3d("x^2+y^2",r=2,color=blue,>hue);
+>plot3d("2*x+2*y-2",r=2,>add,color=red,>transparent,title="Bidang singgung"):
+ %image% TugasAplikom9-10-020.png
+>function f(x,y)&= x^3+y^3-3*x*y
+
+             2                              3             3
+        - 3 r  (1 - cos(t)) (t - sin(t)) + r  (t - sin(t))
+                                                       3             3
+                                                    + r  (1 - cos(t))
+
+>&solve([diff(f(x,y),x)=0, diff(f(x,y),y)=0],[x,y])
+Maxima said:
+diff: second argument must be a variable; found r*(t-sin(t))
+ -- an error. To debug this try: debugmode(true);
+
+Error in:
+... solve([diff(f(x,y),x)=0, diff(f(x,y),y)=0],[x,y]) ...
+                                                     ^
+>plot3d("x^3+y^3-3*x*y",r=2,>spectral,>contour,title="Titik kritis"):
+ %image% TugasAplikom9-10-021.png
+>$showev('integrate(integrate(x+y,x,0,1),y,0,2))
+Maxima said:
+defint: variable of integration must be a simple or subscripted variable.
+defint: found r*(t-sin(t))
+ -- an error. To debug this try: debugmode(true);
+
+Error in:
+ $showev('integrate(integrate(x+y,x,0,1),y,0,2)) ...
+                                               ^
+>plot3d("x+y",a=0,b=1,c=0,d=2,title="f(x,y)=x+y"):
+ %image% TugasAplikom9-10-022.png
+>function f(x,y):= x^2-y^2
+>plot3d("x^2-y^2",a=-1,b=1,c=-1,d=1,>spectral,title="f(x,y)=x^2-y^2"):
+ %image% TugasAplikom9-10-023.png
+>

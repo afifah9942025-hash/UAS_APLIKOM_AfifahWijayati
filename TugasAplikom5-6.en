@@ -1,0 +1,126 @@
+﻿\\ ====================================================================
+\\ TUGAS APLIKOM PEKAN 5-6: MENGGAMBAR GRAFIK 2D
+\\ Nama : Afifah Wijayati Kusuma
+\\ NIM  : 25030630027
+\\ ====================================================================
+>reset;
+>plot2d("x^2"):
+ %image% TugasAplikom5-6-001.png
+>aspect(1.5); plot2d("x^3-x"):
+ %image% TugasAplikom5-6-002.png
+>a:=5.6; expr&=exp(-a*x^2)/a;
+>plot2d(expr,-2,2):
+ %image% TugasAplikom5-6-003.png
+>plot2d(&diff(expr,x),>add,style="--",color=red):
+ %image% TugasAplikom5-6-004.png
+>plot2d(&diff(expr,x,2),a=-2,b=2,c=-2,d=1):
+ %image% TugasAplikom5-6-005.png
+>function f(x,a):=x^2/a+a*x^2-x;
+>a=0.3; plot2d("f",0,1;a):
+ %image% TugasAplikom5-6-006.png
+>plot2d("f",0,1;0.4):
+ %image% TugasAplikom5-6-007.png
+>plot2d({{"f",0.2}},0,1):
+ %image% TugasAplikom5-6-008.png
+>function g(x)&=x^x;
+>plot2d(g,r=1,cx=1,cy=1,color=blue,thickness=2);
+>plot2d(&diff(g(x),x),>add,color=red,style="-.-"):
+ %image% TugasAplikom5-6-009.png
+>plot2d(["sin(x)","cos(x)"],0,2pi,color=4:5):
+ %image% TugasAplikom5-6-010.png
+>aspect(1.5); plot2d("sin(x)",0,2pi);
+>plot2d("cos(x)",color=blue,style="--",>add):
+ %image% TugasAplikom5-6-011.png
+>plot2d(["cos(x)","x"],r=1.1,cx=0.5,cy=0.5,color=[black,blue],style=["-","."],grid=1);
+>x0=solve("cos(x)-x",1);
+>plot2d(x0,x0,>points,>add,title="Intersection Demo");
+>label("cos(x)=x",x0,x0,pos="cl",offset=20):
+ %image% TugasAplikom5-6-012.png
+>x=linspace(0,1,500);
+>n=10; k=(0:n)';
+>y=bin(n,k)*x^k*(1-x)^(n-k);
+>plot2d(x,y):
+ %image% TugasAplikom5-6-013.png
+>plot2d("exp(x)*sin(x)",user=true,title="+/- or cursor keys"):
+ %image% TugasAplikom5-6-014.png
+>t=linspace(0,1,1000);
+>plot2d(t*cos(2*pi*t),t*sin(2*pi*t),r=1):
+ %image% TugasAplikom5-6-015.png
+>t=linspace(0,2pi,1000);
+>rr=1+sin(3*t)/2;
+>xx=rr*cos(t); yy=rr*sin(t);
+>plot2d(xx,yy,>filled,fillcolor=red,style="/",r=1.5):
+ %image% TugasAplikom5-6-016.png
+>plot2d("x^2+y^2-x*y-x",r=1.5,level=0,contourcolor=red):
+ %image% TugasAplikom5-6-017.png
+>plot2d("x^3-y^2",>contour,>hue,>spectral):
+ %image% TugasAplikom5-6-018.png
+>r=linspace(0,1,50); aa=linspace(0,2pi,80)';
+>z=r*exp(I*aa);
+>plot2d(exp(z),a=-1.25,b=1.25,c=-1.25,d=1.25,cgrid=10):
+ %image% TugasAplikom5-6-019.png
+>expr:="2*x^2+x*y+3*y^4+y";
+>plot2d(expr,level=[0;1],style="-",color=blue):
+ %image% TugasAplikom5-6-020.png
+>t=linspace(0,2pi,6);
+>plot2d(cos(t),sin(t),>filled,style="/",fillcolor=red,r=1.2):
+ %image% TugasAplikom5-6-021.png
+>t=linspace(0,2pi,7);
+>plot2d(cos(t),sin(t),r=1,>filled,style="/",fillcolor=red):
+ %image% TugasAplikom5-6-022.png
+>plot2d("x^2",0,1,color=blue);
+>plot2d("sqrt(x)",0,1,color=red,>add);
+>area:=integrate("sqrt(x)-x^2",0,1)
+0.333333333333
+>xx=linspace(0,2pi,500);
+>yy=sin(xx)^2+cos(xx)^2;
+>plot2d(xx,yy,0,2pi,0,1.5,color=red,thickness=2):
+ %image% TugasAplikom5-6-023.png
+>A=[2,1;0,1]
+            2             1 
+            0             1 
+>v=[0,1,1,0,0; 0,0,1,1,0]
+            0             1             1             0             0 
+            0             0             1             1             0 
+>plot2d(v[1,],v[2,],r=3,color=blue,>addpoints):
+ %image% TugasAplikom5-6-024.png
+>plot2d("exp(x)",-2,2,color=black,thickness=2);
+>plot2d(&taylor(exp(x),x,0,1),>add,color=red,style="--");
+>plot2d(&taylor(exp(x),x,0,2),>add,color=blue,style="--");
+>plot2d(&taylor(exp(x),x,0,3),>add,color=green,style="--");
+>plot2d(&taylor(exp(x),x,0,5),>add,color=yellow,style="--"):
+ %image% TugasAplikom5-6-025.png
+>function h(x):=sin(x)*cos(2*x);
+>plot2d("h",0,2pi,color=blue,thickness=2);
+>xmax:=fmax("h",0,2pi);
+>xmin:=fmin("h",0,2pi);
+>plot2d(xmax,h(xmax),>points,color=red,>add);
+>plot2d(xmin,h(xmin),>points,color=green,>add):
+ %image% TugasAplikom5-6-026.png
+>plot2d("x^2",-3,3,color=blue);
+>plot2d("2*x+3",-3,3,color=red,>add);
+>x1:=solve("x^2-2*x-3",-1);
+>x2:=solve("x^2-2*x-3",3);
+>plot2d([x1,x2],[x1^2,x2^2],>points,color=black,>add):
+ %image% TugasAplikom5-6-027.png
+>t=linspace(0,2pi,1000);
+>xx=sin(3*t); yy=cos(2*t);
+>plot2d(xx,yy,r=1.2,color=blue,thickness=2):
+ %image% TugasAplikom5-6-028.png
+>plot2d("x^2",0,2,color=blue):
+ %image% TugasAplikom5-6-029.png
+>area2:=integrate("x^2",0,2)
+2.66666666667
+>t=linspace(0,2pi,1000);
+>xx=2*cos(t); yy=2*sin(t);
+>plot2d(xx,yy,r=2.5,color=blue,thickness=2);
+>xx2=2*cos(t); yy2=sin(t);
+>plot2d(xx2,yy2,>add,color=red,thickness=2):
+ %image% TugasAplikom5-6-030.png
+>plot2d("1/x",-5,-0.1,color=blue);
+>plot2d("1/x",0.1,5,>add,color=blue);
+>plot2d("0",-5,5,style="--",color=red,>add);
+>plot2d([0,0],[-5,5],style="--",color=green,>add):
+ %image% TugasAplikom5-6-031.png
+>
+>

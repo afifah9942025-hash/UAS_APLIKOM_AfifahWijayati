@@ -1,0 +1,70 @@
+﻿\\ ====================================================================
+\\ TUGAS APLIKOM PEKAN 2: PENGENALAN EULER MATH TOOLBOX (EMT)
+\\ Nama : Afifah Wijayati Kusuma
+\\ NIM  : 25030630027
+\\ Kelas: Matematika B
+\\ ====================================================================
+
+\\ 1. OPERASI ARITMETIKA DAN VARIABEL
+>p=12; l=8; luas=p*l, keliling=2*(p+l)
+96
+40
+>function f(x):= x^2-4
+>f(2), f(-2)
+0
+0
+>plot2d("f(x)",-3,3):
+ %image% TugasAplikom2-001.png
+>plot2d("sin(x)",0,2pi):
+ %image% TugasAplikom2-002.png
+>solve("cos(x)-x",1)
+0.739085133215
+>bisect("x^2-2",1,2)
+1.41421356237
+>&diff(x^3+2*x^2-5*x+1,x)
+
+                               2
+                            3 x  + 4 x - 5
+
+>&integrate(3*x^2+4*x-5,x)
+
+                            3      2
+                           x  + 2 x  - 5 x
+
+>integrate("x^2",0,2)
+2.66666666667
+>data=[70,75,80,85,90]
+[70,  75,  80,  85,  90]
+>mean(data)
+80
+>n=1:5
+[1,  2,  3,  4,  5]
+>sum(n)
+15
+>M=[2,1;1,3]
+            2             1 
+            1             3 
+>det(M)
+5
+>M'
+            2             1 
+            1             3 
+>z=3+4*I
+3+4i
+>re(z), im(z), abs(z), conj(z)
+3
+4
+5
+3-4i
+>&factor(x^2-5*x+6)
+
+                           (x - 3) (x - 2)
+
+>&solve(x^2-5*x+6=0,x)
+
+                            [x = 3, x = 2]
+
+>
+>
+>
+>

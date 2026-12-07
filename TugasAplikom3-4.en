@@ -1,0 +1,158 @@
+﻿\\ ====================================================================
+\\ TUGAS APLIKOM PEKAN 3-4: PERHITUNGAN ALJABAR DENGAN EMT
+\\ Nama : Afifah Wijayati Kusuma
+\\ NIM  : 25030630027
+\\ Prodi/Kelas : Matematika / B
+\\ Mata Kuliah : Aplikasi Komputer
+\\ ====================================================================
+
+\\ ====================================================================
+\\ 1. PENGENALAN EULER MATH TOOLBOX (EMT)
+\\ ====================================================================
+\\ 1.1 Aturan dasar penulisan perintah
+>r:=2; h:=4; V=pi*r^2*h/3
+16.7551608191
+>pi*2*r*h, %+2*pi*r*h
+50.2654824574
+100.530964915
+>sqrt(81), log(E^2), sin(30°), 5!
+9
+2
+0.5
+120
+>2+3*4, (2+3)*4, 2^3^2
+14
+20
+512
+>$&6*x^(-3)*y^5*(-7)*x^2*y^(-9)
+>$&showev('expand((6*x^(-3)+y^5)*(-7*x^2-y^(-9))))
+>16500000, 0.000000437
+16500000
+4.37e-07
+>$&expand((x+2)*(x+3))
+>$&factor(x^2+5*x+6)
+>$&simplify((x^2-1)/(x-1))
+>function f(x):=x^2+2*x+1
+>f(2)
+9
+>f(0:4)
+[1,  4,  9,  16,  25]
+>$&solve(x^2-5*x+6=0,x)
+>solve("x^2-2",1)
+1.41421356237
+>$&solve([x+y=5,2*x-y=1],[x,y])
+>&load(fourier_elim)
+
+       C:/Program Files/Euler x64/maxima/share/maxima/5.35.1/share/fo\
+urier_elim/fourier_elim.lisp
+
+>$&fourier_elim([x^2-1>0],[x])
+>$&fourier_elim([x^2-1<0],[x])
+>z:=complex(3,2); re(z), im(z), conj(z), abs(z)
+Built-in function complex needs 1 argument (got 2)!
+Error in:
+z:=complex(3,2); re(z), im(z), conj(z), abs(z) ...
+               ^
+>$&(3+2*%i)*(1-4*%i)
+>v:=[1,2,3]; w:=[4,5,6]; v+w
+[5,  7,  9]
+>A:=[1,2;3,4]; B:=[5,6;7,8]; A+B
+            6             8 
+           10            12 
+>A.B
+           19            22 
+           43            50 
+>A'
+            1             3 
+            2             4 
+>A:=[1,2;3,4]; b:=[5;6]; A\b
+           -4 
+          4.5 
+>function f(x) := x^2-4
+>plot2d("f",-4,4,title="Grafik Fungsi Kuadrat: x^2-4"):
+ %image% TugasAplikom3-4-001.png
+>function g(x) := 2*x+1
+>plot2d("g",-4,4,title="Grafik Fungsi Linear: 2x+1"):
+ %image% TugasAplikom3-4-002.png
+>function h(x) := 2^x
+>plot2d("h",-4,4,title="Grafik Fungsi Eksponensial: 2^x"):
+ %image% TugasAplikom3-4-003.png
+>P:=5000000; r:=0.04; n:=12; t:=3; P*(1+r/n)^(n*t)
+5636359.37259
+>$&3^(-7)
+>$&(5.9)^4
+>$&x^(-5)/y^(-4)
+>$&a^(-2)/b^(-8)
+>$&m^(-1)*n^(-12)/t^(-6)
+>$&23^0
+>$&z^0*z^7
+>$&5^8*5^(-6)
+>$&m^(-5)*m^5
+>$&y^3*y^(-7)
+>$&2*x^3*3*x^2
+>$&3*y^4*4*y^3
+>$&(-3)*a^(-5)*5*a^(-7)
+>$&6*x^(-3)*y^5*(-7)*x^2*y^(-9)
+>$&(2*x)^4*(3*x)^3
+>$&1.65*10^7
+>$&3.59*10^5
+>$&4.37*10^(-7)
+>$&5.6*10^(-3)
+>$&1.04*10^(-3)
+>$&7.6*10^5
+>$&3.4*10^(-6)
+>$&1.09*10^(-7)
+>$&5.87*10^8
+>$&5.41*10^(-8)
+>$&(4.2*10^7)*(3.2*10^(-2))
+>$&(8.3*10^(-15))*(7.7*10^4)
+>$&(6.4*10^(-7))/(8.0*10^6)
+>$&(1.8*10^(-3))/(7.2*10^(-9))
+>$&(1.3*10^4)/(5.2*10^10)
+>$&5*3+8*3^2+4*(16-2^2)
+>$&5^3-8*3^2+4*6-2^4
+>$&16/4*4/2*256
+>$&2^6*2^(-3)/2^10*2^(-8)
+>$&(4^18-6^22-4*3+2*8)/(3^1+19^0)
+>$&6*x^(-3)*y^5*(-7)*x^2*y^(-9)
+>$&expand((x+2)*(x+3))
+>$&factor(x^2+5*x+6)
+>function f(x) := x*sqrt(x^2+1)
+>f(2)
+4.472135955
+>function g(x,a=1) := a*x^2
+>g(4)
+16
+>g(4,5)
+80
+>$&solve(x^2-5*x+6=0,x)
+>$&solve([x+y=5,2*x-y=1],[x,y])
+>z:=complex(3,2); re(z), im(z), conj(z), abs(z)
+Built-in function complex needs 1 argument (got 2)!
+Error in:
+z:=complex(3,2); re(z), im(z), conj(z), abs(z) ...
+               ^
+>$&(3+2*%i)*(1-4*%i)
+>v:=[1,2,3]; w:=[4,5,6]; v+w
+[5,  7,  9]
+>A:=[1,2;3,4]; B:=[5,6;7,8]; A+B
+            6             8 
+           10            12 
+>A.B
+           19            22 
+           43            50 
+>function f(x) := x^2-4
+>plot2d("f",-4,4,title="Fungsi Kuadrat"):
+ %image% TugasAplikom3-4-004.png
+>function g(x) := 2*x+1
+>plot2d("g",-4,4,title="Fungsi Linear"):
+ %image% TugasAplikom3-4-005.png
+>function h(x) := 2^x
+>plot2d("h",-4,4,title="Fungsi Eksponensial"):
+ %image% TugasAplikom3-4-006.png
+>K:=5000; q:=1+3%; K*q^10
+6719.58189672
+>
+>
+>
+>

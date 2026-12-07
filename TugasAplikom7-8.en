@@ -1,0 +1,78 @@
+﻿\\ ====================================================================
+\\ TUGAS APLIKOM PEKAN 7-8: MENGGAMBAR GRAFIK 3D
+\\ Nama : Afifah Wijayati Kusuma
+\\ NIM  : 25030630027
+\\ ====================================================================
+>reset;
+>plot3d("x^2+y^2",r=2,title="Paraboloid: z=x^2+y^2",>hue):
+ %image% TugasAplikom7-8-001.png
+>plot3d("sin(x)*cos(y)",r=pi,title="Permukaan Gelombang",>hue):
+ %image% TugasAplikom7-8-002.png
+>expr &= exp(-(x^2+y^2));
+>plot3d(expr,r=3,title="Fungsi Gaussian",>hue):
+ %image% TugasAplikom7-8-003.png
+>function f(x,y) := x^2-y^2
+>plot3d("f",r=2,title="Paraboloid Hiperbolik",>hue):
+ %image% TugasAplikom7-8-004.png
+>function g(x,y) &= x^3-3*x*y^2
+
+                              3        2
+                             x  - 3 x y
+
+>plot3d(g,r=2,title="Fungsi Simbolik: x^3-3xy^2",>hue):
+ %image% TugasAplikom7-8-005.png
+>x=-2:0.1:2; y=x';
+>z=x^2+y^2;
+>plot3d(x,y,z,title="Permukaan dari Data Matriks",>hue):
+ %image% TugasAplikom7-8-006.png
+>plot3d("x^2-y^2",r=2,>user,title="Grafik 3D Interaktif"):
+ %image% TugasAplikom7-8-007.png
+>t=linspace(0,2*pi,100); s=linspace(-pi/2,pi/2,50)';
+>x=cos(s)*cos(t);
+>y=cos(s)*sin(t);
+>z=sin(s)*ones(1,length(t));
+>plot3d(x,y,z,>hue,color=blue,title="Bola Satuan Parametrik"):
+ %image% TugasAplikom7-8-008.png
+>plot3d("x^2+y^2+z^2-1",r=1.5,implicit=7,title="Bola Implisit"):
+ %image% TugasAplikom7-8-009.png
+>n=500;
+>plot3d(normal(1,n),normal(1,n),normal(1,n),>points,style=".",title="Awan Titik Acak"):
+ %image% TugasAplikom7-8-010.png
+>plot3d("x^2+y^2",r=2,angle=45°,height=30°,>spectral,>contour,title="Sudut Pandang"):
+ %image% TugasAplikom7-8-011.png
+>plot3d("x^2+y^2",r=2,>contour,level="thin",title="Garis Kontur"):
+ %image% TugasAplikom7-8-012.png
+>plot3d("x^2+y^2",r=2,>cp,cpcolor=green,cpdelta=0.5,title="Bidang Kontur"):
+ %image% TugasAplikom7-8-013.png
+>plot3d("x^2-y^2",r=2,>anaglyph,title="Modus Anaglif"):
+ %image% TugasAplikom7-8-014.png
+>x=-1:0.2:1; y=x';
+>z=exp(-(x^2+y^2));
+>plot3d(x,y,z,>bar,title="Diagram Batang 3D"):
+ %image% TugasAplikom7-8-015.png
+>u=linspace(0,2*pi,80); v=linspace(0,2*pi,40)';
+>R=1.5; r=0.5;
+>x=(R+r*cos(v))*cos(u);
+>y=(R+r*cos(v))*sin(u);
+>z=r*sin(v)*ones(1,length(u));
+>plot3d(x,y,z,>hue,title="Permukaan Torus"):
+ %image% TugasAplikom7-8-016.png
+>function h(x,y) := x^3+y^3-3*x*y
+>plot3d("h",r=2,>spectral,>contour,title="Soal 1: Titik Kritis"):
+ %image% TugasAplikom7-8-017.png
+>plot3d("x^2+y^2",r=2,color=blue,>hue):
+ %image% TugasAplikom7-8-018.png
+>plot3d("2*x+2*y-2",r=2,>add,color=red,>transparent,title="Soal 2: Bidang Singgung"):
+ %image% TugasAplikom7-8-019.png
+>plot3d("sqrt(x^2+y^2)",r=2,>hue):
+ %image% TugasAplikom7-8-020.png
+>plot3d("-sqrt(x^2+y^2)",r=2,>add,color=green,title="Soal 3: Kerucut"):
+ %image% TugasAplikom7-8-021.png
+>x=-1:0.1:1; y=x';
+>z1=x^2+y^2;
+>z2=(x/2)^2+y^2;
+>plot3d(x,y,z1,title="Sebelum Perubahan Skala"):
+ %image% TugasAplikom7-8-022.png
+>plot3d(x,y,z2,title="Sesudah Perubahan Skala"):
+ %image% TugasAplikom7-8-023.png
+>

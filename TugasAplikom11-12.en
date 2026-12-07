@@ -1,0 +1,154 @@
+﻿\\ ====================================================================
+\\ TUGAS APLIKOM PEKAN 11-12: GEOMETRI DENGAN EMT
+\\ Nama : Afifah Wijayati Kusuma
+\\ NIM  : 25030630027
+\\ ====================================================================
+
+\\ 1. MEMANGGIL geometry.e & MENGATUR BIDANG KOORDINAT
+>load geometry;
+>setPlotRange(-0.5,2.5,-0.5,2.5);
+>A=[1,0]; plotPoint(A,"A");
+>B=[0,1]; plotPoint(B,"B");
+>C=[2,2]; plotPoint(C,"C");
+>plotSegment(A,B,"c");
+>plotSegment(B,C,"a");
+>plotSegment(A,C,"b"):
+ %image% TugasAplikom11-12-001.png
+>lineThrough(B,C)
+[-1,  2,  2]
+>A=[1,0]; plotPoint(A,"A");
+>B=[0,1]; plotPoint(B,"B");
+>C=[2,2]; plotPoint(C,"C");
+>plotSegment(A,B,"c");
+>plotSegment(B,C,"a");
+>plotSegment(A,C,"b");
+>lineThrough(B,C)
+[-1,  2,  2]
+>aspect(1);
+>plotCircle(circleWithCenter([1,1],1),"L"):
+ %image% TugasAplikom11-12-002.png
+>A=[1,0]; B=[0,1]; C=[2,2];
+>h=perpendicular(A,lineThrough(B,C));
+>D=lineIntersection(h,lineThrough(B,C));
+>D
+[0.4,  1.2]
+>M=(B+C)/2;
+>l1=angleBisector(B,A,C);
+>l2=angleBisector(A,C,B);
+>I=lineIntersection(l1,l2);
+>I
+[0.86038,  0.86038]
+>aspect(1); plotSegment(A,D); plotPoint(D,"D"); plotPoint(I,"I"):
+ %image% TugasAplikom11-12-003.png
+>A=[1,0]; B=[0,1]; C=[2,2];
+>cc=circleThrough(A,B,C);
+>O=getCircleCenter(cc);
+>R=getCircleRadius(cc);
+>O, R
+[1.16667,  1.16667]
+1.17851130198
+>l1=angleBisector(B,A,C);
+>l2=angleBisector(A,C,B);
+>P=lineIntersection(l1,l2);
+>r=norm(P-projectToLine(P,lineThrough(A,B)));
+>r
+0.509653732104
+>aspect(1); plotCircle(cc,"Lingkaran luar");
+>plotCircle(circleWithCenter(P,r),"Lingkaran dalam");
+>plotPoint(O,"O"); plotPoint(P,"P"):
+ %image% TugasAplikom11-12-004.png
+>A=[1,0]; B=[0,1]; C=[2,2];
+>distance(A,B), distance(B,C), distance(A,C)
+1.41421356237
+2.2360679775
+2.2360679775
+>areaTriangle(A,B,C)
+1.5
+>norm(B-C)+norm(A-C)+norm(A-B)
+5.88634951737
+>degprint(computeAngle(B,C,A))
+36°52'11.63''
+>norm(A-D)*norm(B-C)/2
+1.5
+>F=[0,1]; g=[0,1,-1];
+>function dpar(x,y):= sqrt((x-F[1])^2+(y-F[2])^2)-abs(g[1]*x+g[2]*y-g[3])/sqrt(g[1]^2+g[2]^2);
+>fcontour("dpar",level=0,xmin=-3,xmax=3,ymin=-2,ymax=4,hue=1,title="Parabola"):
+ %image% TugasAplikom11-12-005.png
+>P=[-1,0]; Q=[1,0];
+>function de(x,y):= sqrt((x-P[1])^2+(y-P[2])^2)+sqrt((x-Q[1])^2+(y-Q[2])^2);
+>fcontour("de",level=4,xmin=-3,xmax=3,ymin=-3,ymax=3,hue=2,title="Ellips"):
+ %image% TugasAplikom11-12-006.png
+>function dh(x,y):= abs(sqrt((x-P[1])^2+(y-P[2])^2)-sqrt((x-Q[1])^2+(y-Q[2])^2));
+>fcontour("dh",level=1,xmin=-3,xmax=3,ymin=-3,ymax=3,hue=3,title="Hiperbola"):
+ %image% TugasAplikom11-12-007.png
+>A&=[1,0]; B&=[0,1]; C&=[2,2];
+>&getLineEquation(lineThrough(B,C),x,y)
+
+                             2 y - x = 2
+
+>function H(a,b,c)&= sqrt((-c+b+a)*(c-b+a)*(c+b-a)*(c+b+a))/4:
+
+       sqrt((- c + b + a) (c - b + a) (c + b - a) (c + b + a))
+       -------------------------------------------------------
+                                  4
+
+ %image% TugasAplikom11-12-008.png
+>&'H(3,4,5)
+
+                              H(3, 4, 5)
+
+>&'H(2,5,6)
+
+                              H(2, 5, 6)
+
+>load geometry;
+>n=6; r=2; odd=false;
+>th=(0:n-1)*2*pi/n+odd*pi/2;
+>P=r*[cos(th)',sin(th)'];
+>P
+            2             0 
+            1       1.73205 
+           -1       1.73205 
+           -2             0 
+           -1      -1.73205 
+            1      -1.73205 
+>setPlotRange(2.5);
+>for k=1 to 6; plotPoint(P[k],"P"+k); end;
+>for k=1 to 6; plotSegment(P[k],P[mod(k,6)+1]); end;
+>plotCircle(circleWithCenter([0,0],2)):
+ %image% TugasAplikom11-12-009.png
+>x=[-1,1,2]; y=[3,1,4];
+>p=polyfit(x,y,2)
+[0.666667,  -1,  1.33333]
+>plot2d(x,y,>points,style="o");
+>plot2d("evalpoly(x,p)",-2,3,>add,color=red,thickness=2):
+ %image% TugasAplikom11-12-010.png
+>load geometry;
+>A=[2,0]; B=[0,1]; C=[-2,0]; D=[0,-1];
+>norm(A-B)+norm(C-D), norm(B-C)+norm(D-A)
+4.472135955
+4.472135955
+>b1=angleBisector(D,A,B); b2=angleBisector(A,B,C);
+>b3=angleBisector(B,C,D); b4=angleBisector(C,D,A);
+>lineIntersection(b1,b2), lineIntersection(b2,b3), lineIntersection(b3,b4)
+[0,  0]
+[0,  0]
+[0,  0]
+>r=norm(lineIntersection(b1,b2)-projectToLine(lineIntersection(b1,b2),lineThrough(A,B)));
+>aspect(1); plotCircle(circleWithCenter([0,0],r)):
+ %image% TugasAplikom11-12-011.png
+>P=[-1,0]; Q=[1,0];
+>function de(x,y):= sqrt((x-P[1])^2+(y-P[2])^2)+sqrt((x-Q[1])^2+(y-Q[2])^2);
+>setPlotRange(3);
+>fcontour("de",level=4,xmin=-3,xmax=3,ymin=-3,ymax=3,hue=2,title="Ellips (2a=4)"):
+ %image% TugasAplikom11-12-012.png
+>insimg;
+ %image% TugasAplikom11-12-013.png
+>P=[-1,0]; Q=[1,0];
+>function dh(x,y):= abs(sqrt((x-P[1])^2+(y-P[2])^2)-sqrt((x-Q[1])^2+(y-Q[2])^2));
+>setPlotRange(3);
+>fcontour("dh",level=1,xmin=-3,xmax=3,ymin=-3,ymax=3,hue=3,title="Hiperbola (2a=1)"):
+ %image% TugasAplikom11-12-014.png
+>insimg;
+ %image% TugasAplikom11-12-015.png
+>
